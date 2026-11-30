@@ -822,3 +822,10 @@ and synthetic snips identically.
   - With seeds 5 and 6, distillation from EVA-02-B gives 0.9654 ± 0.0022 on test over 6 seeds, against
     0.9605 ± 0.0022 for 8 undistilled seeds: +0.005, revised from +0.006 at four seeds. The fast model's card
     is updated.
+- 2026-12-01, **Q7(b) post hoc extension to 8 seeds** (`ops/2026-11-30/q7b_8seeds.json`):
+  - EVA-02-B with the ensemble teacher scores 0.9741 against 0.9725 without distillation:
+    +0.0016 [+0.0001, +0.0033]. The distilled run is ahead on all 8 seeds.
+  - The interval just excludes zero, but the extension was decided after the 4-seed near miss. The effect did
+    not appear on test (0.9712 against 0.9723, 4 train-only seeds against 3).
+  - Read it as a small validation-set effect at most. The registered 4-seed decision and the released model
+    stand.
