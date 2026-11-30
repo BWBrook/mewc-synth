@@ -98,7 +98,7 @@ top = max(clf.get_classification(crop), key=lambda r: r[1])
   probabilities of EVA-02-B (the mean of three EVA-02-B models trained without the validation snips).
   - On validation, over four paired seeds, distillation raised macro-F1 by +0.0029 [+0.0001, +0.0055]
     (registered test).
-  - On the sealed test the gain was +0.006: 0.9668 ± 0.0009 over four distilled seeds, against
+  - On the sealed test the gain was +0.005: 0.9654 ± 0.0022 over six distilled seeds, against
     0.9605 ± 0.0022 over eight undistilled ones.
 - **This release** is a refit on train plus validation with the final epoch kept. Seed 1.
 - **Model choice:** HGNetV2-B4 was chosen from 30 backbones by a registered rule. On 8 CPU cores, ties went
@@ -121,8 +121,8 @@ were scored once. Macro-F1 is the mean of per-class F1 over the classes present.
 | Held-out projects (72,169 snips, 62 classes) | corrected | 0.743 | 0.500 | 0.967 |
 | | original | 0.767 | 0.538 | 0.967 |
 
-- **Four distilled train-only seeds** (validation excluded from training) score 0.9668 ± 0.0009 on the
-  sealed test, against 0.9689 on validation. So repeated model choice on validation biased the estimate little.
+- **Six distilled train-only seeds** (validation excluded from training) score 0.9654 ± 0.0022 on the
+  sealed test, against 0.9687 on validation. So repeated model choice on validation biased the estimate little.
 - **The weakest classes** on the sealed test are small mammals:
   - house mouse, F1 0.77;
   - white-footed dunnart, 0.77;

@@ -790,3 +790,35 @@ and synthetic snips identically.
     
     A refit counts only if its student passes the rule. Every Q7 student and both refits are then test-scored
     once, and the scores are reported whatever the outcome (`ops/2026-11-27/followon.sh`).
+- 2026-11-30, **Q7 outcome** (`ops/2026-11-30/q7a.json`, `q7b.json`; validation macro-F1 over 96 classes, two-level
+  bootstrap):
+  - **Teachers:** the 8-model ensembles score 0.9789 (A) and 0.9795 (B) on validation; their members score
+    0.967 to 0.977.
+  - **(a) HGNetV2-B4 student:** ensemble teacher 0.9682 against EVA-02-B teacher 0.9687, 6 paired seeds:
+    −0.0005 [−0.0031, +0.0020]. **No help.** A stronger teacher does not lift the small student further.
+  - **(b) EVA-02-B student:** ensemble teacher 0.9742 against no distillation 0.9725, 4 paired seeds:
+    +0.0017 [−0.0005, +0.0041]. **Not shown by the registered rule.**
+  - No class is harmed in either. The two conditional refits do not count. Their test scores are reported
+    descriptively, as registered.
+- 2026-11-30, after the Q7 result, **post hoc: Q7(b) extended to 8 seeds.** This is optional stopping after a
+  near miss and is reported as such: the registered 4-seed decision stands for the release. The extension
+  measures the effect size for the write-up.
+  - EVA-02-B medium seeds 5 to 8, without distillation and with teacher A, use the last GPU hours before
+    parking: seeds 5 and 6 on ngx-gpu-4, seeds 7 and 8 on ngx-gpu-5 (teacher A relayed).
+  - The 8-seed interval is reported beside the 4-seed one.
+- 2026-11-30, **Q7 test scores** (descriptive, as registered; `ops/2026-11-30/test_eval_q7.json`, corrected labels):
+
+  | Model | Test macro-F1 | Held-out projects |
+  |---|---|---|
+  | EVA-02-B, no distillation, 3 train-only seeds | 0.9723 ± 0.0023 | 0.777 ± 0.016 |
+  | EVA-02-B, ensemble teacher, 4 train-only seeds | 0.9712 ± 0.0021 | 0.777 ± 0.014 |
+  | EVA-02-B refit, released | 0.9725 | 0.779 |
+  | EVA-02-B refit, ensemble teacher | 0.9734 | 0.785 |
+  | HGNetV2-B4, EVA-02-B teacher, 6 train-only seeds | 0.9654 ± 0.0022 | 0.730 ± 0.018 |
+  | HGNetV2-B4, ensemble teacher, 6 train-only seeds | 0.9639 ± 0.0023 | 0.748 ± 0.015 |
+  | HGNetV2-B4 refit, ensemble teacher | 0.9664 | 0.750 |
+
+  - The validation trend for (b) does not appear on test. The released models stand.
+  - With seeds 5 and 6, distillation from EVA-02-B gives 0.9654 ± 0.0022 on test over 6 seeds, against
+    0.9605 ± 0.0022 for 8 undistilled seeds: +0.005, revised from +0.006 at four seeds. The fast model's card
+    is updated.
